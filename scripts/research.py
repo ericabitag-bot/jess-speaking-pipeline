@@ -17,6 +17,8 @@ from pathlib import Path
 
 import anthropic
 
+from images import add_images
+
 ROOT = Path(__file__).resolve().parent.parent
 LEADS_PATH = ROOT / "data" / "leads.json"
 PROFILE_PATH = ROOT / "data" / "profile.json"
@@ -177,6 +179,7 @@ def merge(store: dict, result: dict, today: str) -> tuple[int, list[str]]:
             deadline=lead.get("deadline") or None,
             status="new",
             notes="",
+            image="",
         )
         store["leads"].append(lead)
         seen_names.add(norm(lead["event"]))
@@ -199,10 +202,12 @@ def main() -> None:
     profile = load_json(PROFILE_PATH)
     result = run_research(store, profile, today)
     count, names = merge(store, result, today)
+    pics = add_images(store)
     LEADS_PATH.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Added {count} new lead(s):")
     for n in names:
         print(f"  - {n}")
+    print(f"Added {pics} event image(s).")
     print("\n" + result.get("summary", ""))
 
 

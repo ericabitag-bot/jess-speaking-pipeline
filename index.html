@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Paid Speaking Pipeline · Dr. Jessica B. Stern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neutral: #F5F3EB; --sky: #CEDADC; --navy: #586672; --bronze: #846B40;
+    --white: #FFFFFF; --black: #000000;
+    --navy-90: #3f4a53; --sky-40: #ebf0f1; --bronze-10: #f2ede4; --line: #e3e0d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 300; color: var(--navy-90);
+    background: linear-gradient(180deg, var(--white) 0%, var(--neutral) 420px) fixed; background-color: var(--neutral);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+  .kicker { font-family: "Golos Text", sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); margin: 0 0 10px; }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 300; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; margin: 0; color: var(--navy); }
+  h1 .script { font-family: Allura, cursive; font-weight: 400; font-size: 1.15em; color: var(--bronze); padding: 0 .05em; }
+  .sub { margin: 14px 0 0; max-width: 640px; }
+  .meta { font-family: "Golos Text", sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); margin-top: 18px; opacity: .8; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 32px 0 20px; }
+  .stat { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .stat b { display: block; font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 34px; color: var(--navy); line-height: 1.1; }
+  .stat span { font-family: "Golos Text", sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; }
+  .tab { font-family: "Golos Text", sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--sky); background: var(--white); color: var(--navy); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .tab .n { opacity: .7; margin-left: 4px; }
+
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; margin-bottom: 16px; }
+  .card.done { opacity: .7; }
+  .top { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+  .card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.15; margin: 6px 0 4px; color: var(--navy); }
+  .where { font-size: 14px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-family: "Golos Text", sans-serif; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--sky-40); color: var(--navy); }
+  .badge.pitch { background: var(--bronze-10); color: var(--bronze); }
+  .badge.applied { background: var(--navy); color: var(--white); }
+  .deadline { text-align: right; min-width: 150px; }
+  .deadline b { display: block; font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 22px; color: var(--navy); }
+  .deadline small { font-size: 12.5px; }
+  .deadline.soon b { color: var(--bronze); }
+
+  .paid { margin: 16px 0 0; padding: 12px 16px; border-left: 3px solid var(--bronze); background: var(--bronze-10); border-radius: 0 10px 10px 0; color: var(--black); font-weight: 400; }
+  .proof { font-size: 13.5px; font-style: italic; margin: 8px 0 0 19px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; margin-top: 16px; font-size: 14px; }
+  .grid div span { display: block; font-family: "Golos Text", sans-serif; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); margin-top: 8px; }
+  .needs { margin-top: 14px; font-size: 13.5px; }
+  .needs span { font-family: "Golos Text", sans-serif; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); margin-right: 6px; }
+
+  details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  summary { cursor: pointer; font-family: "Golos Text", sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+  pre.pitch { white-space: pre-wrap; font-family: Inter, sans-serif; font-weight: 300; font-size: 14px; background: var(--neutral); padding: 16px 18px; border-radius: 12px; margin: 12px 0 0; color: var(--black); }
+  mark { background: #f3e3c3; color: var(--black); padding: 0 3px; border-radius: 3px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .btn { font-family: "Golos Text", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 10px 18px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.primary { background: var(--navy); color: var(--white); }
+  .btn.primary:hover { background: var(--navy-90); }
+  .btn.ghost { border-color: transparent; color: var(--navy); opacity: .75; }
+  .btn:hover { opacity: 1; }
+  .empty { text-align: center; padding: 48px 0; font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--navy); }
+  .note { font-size: 12.5px; margin-top: 36px; color: var(--navy); }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--navy); color: var(--white); padding: 10px 18px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .deadline { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Psychologist, Speaker &amp; Consultant · Paid speaking pipeline</p>
+  <h1>Speaking that <span class="script">pays</span> her way</h1>
+  <p class="sub">Every lead here pays Dr. Jessica B. Stern or covers her travel, with the organizer's own words as proof. Review the draft, then one click takes you to the submission page or opens a ready-to-send email.</p>
+  <p class="meta" id="meta">Loading…</p>
+
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Filter leads"></div>
+  <div id="list"></div>
+
+  <p class="note">New leads are researched automatically every Monday. "Applied" and "Skip" are saved in this browser only. Nothing is ever sent or submitted automatically: the buttons open the page or your email app for you to review and send.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const STORE_KEY = "jess-pipeline-status-v1";
+let leads = [], filter = "todo";
+const local = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const daysLeft = d => d ? Math.round((new Date(d + "T00:00:00") - TODAY) / 864e5) : null;
+const statusOf = l => local[l.id] || l.status || "new";
+const isExpired = l => l.deadline && daysLeft(l.deadline) < 0;
+const isOpen = l => statusOf(l) === "new" && !isExpired(l);
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+const FILTERS = [
+  ["todo", "To do", l => isOpen(l)],
+  ["soon", "Closing in 3 weeks", l => isOpen(l) && l.deadline && daysLeft(l.deadline) <= 21],
+  ["open_call", "Open calls", l => isOpen(l) && l.kind === "open_call"],
+  ["direct_pitch", "Direct pitches", l => isOpen(l) && l.kind === "direct_pitch"],
+  ["prepare", "Coming soon", l => isOpen(l) && l.kind === "prepare"],
+  ["applied", "Applied", l => statusOf(l) === "applied"],
+  ["done", "Skipped / closed", l => ["skip","closed"].includes(statusOf(l)) || (statusOf(l) === "new" && isExpired(l))],
+  ["all", "All", () => true],
+];
+
+function sortLeads(a, b) {
+  const da = a.deadline ? daysLeft(a.deadline) : 9999, db = b.deadline ? daysLeft(b.deadline) : 9999;
+  return da - db || (b.found_on || "").localeCompare(a.found_on || "");
+}
+
+function mailto(l) {
+  const body = l.pitch.replace(/^TO:.*\n/m, "").replace(/^SUBJECT:.*\n\n?/m, "");
+  return `mailto:${l.contact_email.replace(/[^\w.@+-]/g, "")}?subject=${encodeURIComponent(l.pitch_subject || "Keynote speaker: Dr. Jessica B. Stern")}&body=${encodeURIComponent(body)}`;
+}
+
+function primaryAction(l) {
+  if (l.kind === "direct_pitch" && l.contact_email)
+    return `<a class="btn primary" href="${esc(mailto(l))}">Email pitch to ${esc(l.contact_email)} ✉</a>`;
+  const url = safeUrl(l.apply_url);
+  if (url) {
+    const label = l.kind === "direct_pitch" ? "Open contact form ↗" : "Go to submission page ↗";
+    return `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
+  }
+  return `<span class="btn primary" style="opacity:.5;cursor:default">Not open yet</span>`;
+}
+
+function card(l) {
+  const st = statusOf(l), dl = l.deadline ? daysLeft(l.deadline) : null;
+  const kindLabel = {open_call: "Open call", direct_pitch: "Direct pitch", prepare: "Call opens later"}[l.kind] || l.kind;
+  const deadline = l.deadline
+    ? `<b>${new Date(l.deadline + "T00:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"})}</b><small>${dl < 0 ? "Deadline passed" : dl === 0 ? "Due today" : dl + " days left"}</small>`
+    : `<b>No fixed deadline</b><small>${esc(l.deadline_text)}</small>`;
+  const pitch = esc(l.pitch).replace(/\[NEEDS:[^\]]*\]/g, m => `<mark>${m}</mark>`);
+  const subject = l.pitch_subject ? `SUBJECT: ${esc(l.pitch_subject)}\n\n` : "";
+  const info = safeUrl(l.info_url);
+  return `<article class="card ${st !== "new" ? "done" : ""}">
+    <div class="top">
+      <div style="flex:1;min-width:260px">
+        <div class="badges"><span class="badge ${l.kind === "direct_pitch" ? "pitch" : ""}">${kindLabel}</span>
+          ${st === "applied" ? '<span class="badge applied">Applied</span>' : ""}
+          ${st === "skip" ? '<span class="badge">Skipped</span>' : ""}${st === "closed" ? '<span class="badge">Closed</span>' : ""}</div>
+        <h2>${esc(l.event)}</h2>
+        <div class="where">${esc(l.event_date_location)}</div>
+      </div>
+      <div class="deadline ${dl !== null && dl >= 0 && dl <= 21 ? "soon" : ""}">${deadline}</div>
+    </div>
+    <div class="paid">${esc(l.paid)}</div>
+    <div class="proof">${esc(l.proof)}</div>
+    <div class="grid">
+      <div><span>Audience</span>${esc(l.audience)}</div>
+      <div><span>How to apply</span>${esc(l.how_to_apply)}</div>
+      <div><span>Why it fits Jess</span>${esc(l.fit)}</div>
+      <div><span>Deadline note</span>${esc(l.deadline_text)}${l.notes ? `<br><em>${esc(l.notes)}</em>` : ""}</div>
+    </div>
+    ${l.missing ? `<div class="needs"><span>Before sending</span>${esc(l.missing)}</div>` : ""}
+    <details><summary>Read the draft pitch</summary><pre class="pitch">${subject}${pitch}</pre></details>
+    <div class="actions">
+      ${primaryAction(l)}
+      <button class="btn" data-copy="${esc(l.id)}">Copy pitch</button>
+      ${info ? `<a class="btn" href="${esc(info)}" target="_blank" rel="noopener">Proof page ↗</a>` : ""}
+      ${st === "new" ? `<button class="btn ghost" data-set="applied" data-id="${esc(l.id)}">Mark applied</button>
+        <button class="btn ghost" data-set="skip" data-id="${esc(l.id)}">Skip</button>`
+        : `<button class="btn ghost" data-set="new" data-id="${esc(l.id)}">Move back to to-do</button>`}
+    </div>
+  </article>`;
+}
+
+function render() {
+  const f = FILTERS.find(x => x[0] === filter);
+  const shown = leads.filter(f[2]).sort(sortLeads);
+  document.getElementById("tabs").innerHTML = FILTERS.map(([k, label, fn]) =>
+    `<button class="tab" aria-pressed="${k === filter}" data-filter="${k}">${label}<span class="n">${leads.filter(fn).length}</span></button>`).join("");
+  document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">Nothing here right now.</div>`;
+  const open = leads.filter(isOpen);
+  document.getElementById("stats").innerHTML = [
+    [open.length, "Leads to act on"],
+    [open.filter(l => l.deadline && daysLeft(l.deadline) <= 21).length, "Closing in 3 weeks"],
+    [open.filter(l => l.kind === "direct_pitch").length, "Direct pitches"],
+    [leads.filter(l => statusOf(l) === "applied").length, "Applied"],
+  ].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.filter) { filter = b.dataset.filter; render(); }
+  if (b.dataset.set) {
+    local[b.dataset.id] = b.dataset.set; localStorage.setItem(STORE_KEY, JSON.stringify(local)); render();
+    toast(b.dataset.set === "applied" ? "Marked as applied" : b.dataset.set === "skip" ? "Skipped" : "Moved back to to-do");
+  }
+  if (b.dataset.copy) {
+    const l = leads.find(x => x.id === b.dataset.copy);
+    const text = (l.pitch_subject ? `Subject: ${l.pitch_subject}\n\n` : "") + l.pitch;
+    try { await navigator.clipboard.writeText(text); toast("Pitch copied"); } catch { toast("Copy failed: select the text in the draft"); }
+  }
+});
+
+fetch("data/leads.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  leads = d.leads;
+  document.getElementById("meta").textContent = `Last research run: ${d.updated} · ${leads.length} leads tracked`;
+  render();
+}).catch(() => { document.getElementById("meta").textContent = "Could not load leads."; });
+</script>
+</body>
+</html>

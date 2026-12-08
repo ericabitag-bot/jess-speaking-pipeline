@@ -1,9 +1,10 @@
 name: Weekly speaking research
 
+# Manual only. The weekly search runs free from Claude on Erica's Mac
+# (scheduled task "jess-paid-speaking-leads"). This workflow is an optional
+# cloud backup and needs a paid ANTHROPIC_API_KEY secret to run.
 on:
-  schedule:
-    - cron: "0 14 * * 1"   # Mondays 14:00 UTC
-  workflow_dispatch: {}      # "Run workflow" button on the Actions tab
+  workflow_dispatch: {}
 
 permissions:
   contents: write

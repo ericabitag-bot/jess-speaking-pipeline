@@ -441,8 +441,12 @@ document.addEventListener("click", async e => {
   if (t.dataset.jump !== undefined) { jump(t.dataset.jump); return; }
   if (t.dataset.filter) { filter = t.dataset.filter; renderList(); return; }
   if (t.dataset.set) {
-    local[t.dataset.id] = t.dataset.set; localStorage.setItem(STORE_KEY, JSON.stringify(local)); render();
-    toast(t.dataset.set === "applied" ? "Marked as applied" : t.dataset.set === "skip" ? "Skipped" : "Moved back to to-do"); return;
+    const id = t.dataset.id, st = t.dataset.set;
+    local[id] = st; localStorage.setItem(STORE_KEY, JSON.stringify(local)); render();
+    const label = st === "applied" ? "Marked as applied" : st === "skip" ? "Skipped" : "Moved back to to-do";
+    if (!STATUS_URL) { toast(label); return; }
+    const ok = await pushMark(id, st);
+    toast(ok ? label + " · saved for both of you" : label + " on this device only (couldn't reach the shared sheet)"); return;
   }
   if (t.dataset.copy) {
     const l = leads.find(x => x.id === t.dataset.copy);
@@ -452,8 +456,39 @@ document.addEventListener("click", async e => {
 });
 document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); if (query && filter !== "all") filter = "all"; renderList(); });
 
-fetch("data/leads.json", {cache: "no-store"}).then(r => r.json()).then(d => { leads = d.leads; render(); })
-  .catch(() => { document.getElementById("list").innerHTML = '<div class="empty">Could not load your opportunities.</div>'; });
+// Shared marks: a Google Sheet behind a small Apps Script web app (see apps-script/Code.gs).
+// Without a status_url, marks stay in this browser only.
+let STATUS_URL = "";
+const VALID = ["new", "applied", "skip"];
+async function pushMark(id, status) {
+  const l = leads.find(x => x.id === id);
+  const qs = new URLSearchParams({action: "set", id, status, event: l ? l.event : ""});
+  try { const r = await fetch(STATUS_URL + "?" + qs, {cache: "no-store"}).then(r => r.json()); return !!r.ok; }
+  catch { return false; }
+}
+async function syncMarks() {
+  try {
+    const r = await fetch(STATUS_URL, {cache: "no-store"}).then(r => r.json());
+    if (!r.ok || !r.marks) return;
+    const known = new Set(leads.map(l => l.id));
+    // Marks made in this browser before sharing was turned on: send any the sheet doesn't have yet.
+    for (const [id, st] of Object.entries(local)) {
+      if (!r.marks[id] && known.has(id) && VALID.includes(st)) pushMark(id, st);
+    }
+    for (const [id, m] of Object.entries(r.marks)) if (VALID.includes(m.status)) local[id] = m.status;
+    localStorage.setItem(STORE_KEY, JSON.stringify(local)); render();
+  } catch { /* offline or sheet unavailable: keep this browser's marks */ }
+}
+
+Promise.all([
+  fetch("data/leads.json", {cache: "no-store"}).then(r => r.json()),
+  fetch("data/settings.json", {cache: "no-store"}).then(r => r.json()).catch(() => ({}))
+]).then(([d, cfg]) => {
+  leads = d.leads; render();
+  const u = cfg && cfg.status_url || "";
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) { STATUS_URL = u; syncMarks(); }
+}).catch(() => { document.getElementById("list").innerHTML = '<div class="empty">Could not load your opportunities.</div>'; });
+document.addEventListener("visibilitychange", () => { if (STATUS_URL && document.visibilityState === "visible") syncMarks(); });
 </script>
 </body>
 </html>

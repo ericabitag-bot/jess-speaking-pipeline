@@ -2,7 +2,7 @@
 Dr. Jessica B. Stern, drafts a pitch for each, and merges them into data/leads.json.
 
 It never sends email or submits forms. The dashboard only opens the page or a
-pre-filled email so Erica / Jess can review and send it themselves.
+pre-filled email so Jess can review and send it themselves.
 
 Run:  ANTHROPIC_API_KEY=... python scripts/research.py
 """
@@ -39,10 +39,10 @@ LEAD_FIELDS = {
     "apply_url": "The direct submission page / form / contact form URL. Empty if the only route is email.",
     "info_url": "The official page that holds the proof quote.",
     "contact_email": "Organizer email for direct pitches, from their own site. Empty if none.",
-    "fit": "One or two sentences on why it fits Jess.",
+    "fit": "One or two sentences, addressed to Jess as 'you', on why it fits her.",
     "pitch_subject": "Email subject line for email pitches; empty for forms.",
     "pitch": "The full draft: form answers field-by-field in the form's order, OR the email body (120–180 words, greeting to sign-off).",
-    "missing": "What Erica/Jess must add or confirm before sending (list [NEEDS: …] items).",
+    "missing": "Addressed to Jess as 'you': what she must add or confirm before sending (list [NEEDS: …] items).",
 }
 
 SCHEMA = {
@@ -75,7 +75,7 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
-SYSTEM = """You are the weekly speaking-lead researcher for Dr. Jessica B. Stern ("Jess"), a psychologist, speaker and consultant (Three Lemons LLC). Her topics: workplace burnout, workplace wellbeing, mental health at work, empowerment at work (ADHD only if an organizer asks). Her assistant Erica reviews everything before anything is sent.
+SYSTEM = """You are the weekly speaking-lead researcher for Dr. Jessica B. Stern ("Jess"), a psychologist, speaker and consultant (Three Lemons LLC). Her topics: workplace burnout, workplace wellbeing, mental health at work, empowerment at work (ADHD only if an organizer asks). Jess reviews everything and sends it herself.
 
 GOAL: find NEW speaking opportunities that PAY Jess (speaker fee, honorarium, keynote fee, stipend) or COVER HER TRAVEL (flights and/or hotel), verify that on the organizer's own page, and draft the pitch or proposal.
 
@@ -90,6 +90,8 @@ RULES
 WHERE TO LOOK (run many searches): "call for speakers 2027 honorarium wellbeing", "keynote speaker fee burnout conference call for proposals", "speaker travel and hotel covered call for presentations HR", state SHRM councils and large SHRM chapters, healthcare / physician / nurse wellbeing conferences, EAP and employee-benefits conferences, association annual meetings, corporate wellbeing summits, university and medical-center wellness weeks and grand rounds that pay honoraria, women's leadership conferences, state bar wellbeing / CLE programs, LeadingAge and aging-services associations, credit union / banking / insurance association meetings.
 
 DIRECT PITCHES: most paid keynotes are booked directly. Also find 2–5 events that PAY keynote speakers but have no open call. Qualifies only with an official page showing they pay keynotes (fee amount, "keynote fees negotiated", "honorarium and travel for keynotes", etc.). Prefer events 6–14 months out. Find the program/education contact email from the organizer's own site (or a contact form URL). kind = direct_pitch; deadline = ""; deadline_text = "No open call — pitch now (event date …)".
+
+WHO READS THIS: Jess herself uses the dashboard. Write `fit`, `missing` and `how_to_apply` speaking directly to her as "you" ("A direct fit for your burnout work", "Your speaker reel link · your OK on the title"). Never refer to her as "Jess" or "she" in those fields. Write [NEEDS: …] placeholders the same way, e.g. [NEEDS: your short bio], [NEEDS: your speaker reel link].
 
 PITCH STYLE: Jess's voice is warm, evidence-based and practical. Application forms: answer field by field in the form's order, respecting word/character limits (title, description, learning objectives, audience…). Email pitches: who she is, the talk tailored to their audience, three takeaways, "happy to share fee and availability", sign-off "Warm regards, Dr. Jessica B. Stern, Three Lemons LLC". Never mention a fee amount.
 

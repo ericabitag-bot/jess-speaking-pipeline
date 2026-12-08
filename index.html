@@ -93,9 +93,9 @@
 <body>
 <div class="wrap">
   <div class="hero"><div>
-  <p class="kicker">Psychologist, Speaker &amp; Consultant · Paid speaking pipeline</p>
-  <h1>Speaking that <span class="script">pays</span> her way</h1>
-  <p class="sub">Every lead here pays Dr. Jessica B. Stern or covers her travel, with the organizer's own words as proof. Review the draft, then one click takes you to the submission page or opens a ready-to-send email.</p>
+  <p class="kicker">Dr. Jessica B. Stern · Your paid speaking pipeline</p>
+  <h1>Speaking that <span class="script">pays</span> your way</h1>
+  <p class="sub">Every opportunity here pays you or covers your travel, and the organizer's own words are quoted as proof. Read the pitch drafted for you, fill in anything marked in gold, then one click takes you to the application or opens the email ready to send.</p>
   <p class="meta" id="meta">Loading…</p>
   </div>
   <div class="portrait"><img src="assets/jess.jpg" alt="Dr. Jessica B. Stern"><span class="sig">x Jessica</span></div>
@@ -105,7 +105,7 @@
   <div class="tabs" id="tabs" role="toolbar" aria-label="Filter leads"></div>
   <div id="list"></div>
 
-  <p class="note">New leads are researched automatically every Monday. "Applied" and "Skip" are saved in this browser only. Nothing is ever sent or submitted automatically: the buttons open the page or your email app for you to review and send.</p>
+  <p class="note">New opportunities are found for you every Monday. "Mark applied" and "Skip" are remembered on this device and browser only. Nothing is ever sent or submitted for you: the buttons only open the page or your email app, so you always review and send it yourself.</p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -184,11 +184,11 @@ function card(l) {
     <div class="grid">
       <div><span>Audience</span>${esc(l.audience)}</div>
       <div><span>How to apply</span>${esc(l.how_to_apply)}</div>
-      <div><span>Why it fits Jess</span>${esc(l.fit)}</div>
+      <div><span>Why it fits you</span>${esc(l.fit)}</div>
       <div><span>Deadline note</span>${esc(l.deadline_text)}${l.notes ? `<br><em>${esc(l.notes)}</em>` : ""}</div>
     </div>
-    ${l.missing ? `<div class="needs"><span>Before sending</span>${esc(l.missing)}</div>` : ""}
-    <details><summary>Read the draft pitch</summary><pre class="pitch">${subject}${pitch}</pre></details>
+    ${l.missing ? `<div class="needs"><span>Before you send</span>${esc(l.missing)}</div>` : ""}
+    <details><summary>Read your draft pitch</summary><pre class="pitch">${subject}${pitch}</pre></details>
     <div class="actions">
       ${primaryAction(l)}
       <button class="btn" data-copy="${esc(l.id)}">Copy pitch</button>
@@ -206,10 +206,10 @@ function render() {
   const shown = leads.filter(f[2]).sort(sortLeads);
   document.getElementById("tabs").innerHTML = FILTERS.map(([k, label, fn]) =>
     `<button class="tab" aria-pressed="${k === filter}" data-filter="${k}">${label}<span class="n">${leads.filter(fn).length}</span></button>`).join("");
-  document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">Nothing here right now.</div>`;
+  document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">Nothing here right now. New opportunities are added every Monday.</div>`;
   const open = leads.filter(isOpen);
   document.getElementById("stats").innerHTML = [
-    [open.length, "Leads to act on"],
+    [open.length, "Ready for you"],
     [open.filter(l => l.deadline && daysLeft(l.deadline) <= 21).length, "Closing in 3 weeks"],
     [open.filter(l => l.kind === "direct_pitch").length, "Direct pitches"],
     [leads.filter(l => statusOf(l) === "applied").length, "Applied"],
@@ -237,7 +237,7 @@ document.addEventListener("click", async e => {
 
 fetch("data/leads.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   leads = d.leads;
-  document.getElementById("meta").textContent = `Last research run: ${d.updated} · ${leads.length} leads tracked`;
+  document.getElementById("meta").textContent = `Last updated ${d.updated} · ${leads.length} opportunities`;
   render();
 }).catch(() => { document.getElementById("meta").textContent = "Could not load leads."; });
 </script>
